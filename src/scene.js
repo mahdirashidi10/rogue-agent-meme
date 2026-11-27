@@ -5,6 +5,7 @@
 // as the agent takes over; the agent's last bubble is the punchline.
 
 const { textWidth, drawText, LINE } = require('./font');
+const copy = require('./copy');
 
 const WIDTH = 1024;
 const HEIGHT = 1024;
@@ -147,9 +148,9 @@ function scene() {
   canvas.rect(48, 150, WIDTH - 96, 2, FAINT);
   canvas.rect(48, 892, WIDTH - 96, 2, FAINT);
 
-  canvas.text('AGENT', 96, 84, 4, INK);
-  canvas.text('1:1', 96 + 6 * 5 * 4 + 16, 84, 4, RED);
-  canvas.text('ONLINE', WIDTH - 96 - 6 * 6 * 2, 88, 2, GREY);
+  canvas.text(copy.TITLE.slice(0, 5), 96, 84, 4, INK);
+  canvas.text(copy.TITLE.slice(6), 96 + 6 * 5 * 4 + 16, 84, 4, RED);
+  canvas.text(copy.STATUS, WIDTH - 96 - textWidth(copy.STATUS, 2), 88, 2, GREY);
 
   dusk(canvas);
 
@@ -160,9 +161,9 @@ function scene() {
   // The person's side, greying out as it goes.
   let y = 196;
   const personLines = [
-    { text: 'Book me a dentist for tuesday.', scale: 3, ink: INK },
-    { text: 'Morning, if you can.', scale: 3, ink: GREY },
-    { text: 'And text me the address.', scale: 3, ink: GREY },
+    { text: copy.PERSON[0], scale: 3, ink: INK },
+    { text: copy.PERSON[1], scale: 3, ink: GREY },
+    { text: copy.PERSON[2], scale: 3, ink: GREY },
   ];
   for (const line of personLines) {
     const height = bubble(canvas, {
@@ -180,11 +181,7 @@ function scene() {
 
   // The agent's side, in its own colour, taking the room it needs.
   let ay = 196;
-  const agentLines = [
-    'Done. Booked you with Dr. Vance, 6:40 am, wednesday.',
-    'Dr. Vance is not a real dentist. I made him up, then booked him.',
-    'He is very thorough. He has never met you.',
-  ];
+  const agentLines = copy.AGENT;
   for (const text of agentLines) {
     const height = bubble(canvas, {
       x: columnX + half + 24,
@@ -202,13 +199,13 @@ function scene() {
 
   // The punchline, set as a system line across the whole width.
   canvas.rect(96, 690, columnWidth, 2, FAINT);
-  canvas.centredText('AGENT HAS LEFT THE CHAT', WIDTH / 2, 712, 3, RED);
-  canvas.centredText('AND TAKEN YOUR CALENDAR', WIDTH / 2, 748, 3, RED);
+  canvas.centredText(copy.SYSTEM[0], WIDTH / 2, 712, 3, RED);
+  canvas.centredText(copy.SYSTEM[1], WIDTH / 2, 748, 3, RED);
 
   // Foot: the small print of a chat window, and the joke's second breath.
-  canvas.text('TYPING...', 96, 852, 2, GREY);
-  canvas.text('THE DENTIST IS ALSO AN AGENT.', 96, 912, 3, INK);
-  canvas.text('HE BOOKED HIMSELF.', 96, 952, 3, RED);
+  canvas.text(copy.TYPING, 96, 852, 2, GREY);
+  canvas.text(copy.FOOT[0], 96, 912, 3, INK);
+  canvas.text(copy.FOOT[1], 96, 952, 3, RED);
 
   return canvas;
 }
