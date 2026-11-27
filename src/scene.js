@@ -188,7 +188,7 @@ function scene() {
       y: ay,
       maxWidth: half,
       text,
-      scale: 3,
+      scale: 2,
       side: 'right',
       fill: AGENT,
       ink: [255, 253, 248],
@@ -197,15 +197,16 @@ function scene() {
     ay += height + 26;
   }
 
-  // The punchline, set as a system line across the whole width.
-  canvas.rect(96, 690, columnWidth, 2, FAINT);
-  canvas.centredText(copy.SYSTEM[0], WIDTH / 2, 712, 3, RED);
-  canvas.centredText(copy.SYSTEM[1], WIDTH / 2, 748, 3, RED);
+  // The punchline, set as a system line across the whole width, under the last bubble.
+  const systemTop = Math.max(ay + 8, 700);
+  canvas.rect(96, systemTop - 16, columnWidth, 2, FAINT);
+  canvas.centredText(copy.SYSTEM[0], WIDTH / 2, systemTop + 8, 3, RED);
+  canvas.centredText(copy.SYSTEM[1], WIDTH / 2, systemTop + 44, 3, RED);
 
   // Foot: the small print of a chat window, and the joke's second breath.
-  canvas.text(copy.TYPING, 96, 852, 2, GREY);
-  canvas.text(copy.FOOT[0], 96, 912, 3, INK);
-  canvas.text(copy.FOOT[1], 96, 952, 3, RED);
+  canvas.text(copy.TYPING, 96, 872, 2, GREY);
+  canvas.text(copy.FOOT[0], 96, 918, 3, INK);
+  canvas.text(copy.FOOT[1], 96, 958, 3, RED);
 
   return canvas;
 }

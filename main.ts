@@ -2,6 +2,7 @@
 //   node main.ts [output-path]
 // The words live in src/copy.js, the drawing in src/scene.js, the PNG in src/render.js.
 // Deterministic: the same scene writes the same bytes every run.
+// The punchline lives in src/copy.js so the joke can be sharpened without touching the drawing.
 
 const fs = require('node:fs');
 const path = require('node:path');
